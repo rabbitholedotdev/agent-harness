@@ -1,0 +1,2 @@
+{"schema_version":1,"doc_id":"doc1","session_id":"s1","case_id":"success","text":"alpha synthetic document"}
+{"schema_version":1,"doc_id":"doc2","session_id":"s2","case_id":"isolated","text":"alpha isolated synthetic document"}

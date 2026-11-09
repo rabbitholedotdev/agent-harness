@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "hello",
+      "body": "",
+      "status": 200,
+      "response_body": "hello",
+      "delay_ms": 0,
+      "idempotent": true
+    },
+    {
+      "method": "POST",
+      "path": "submit",
+      "body": "sample",
+      "status": 201,
+      "response_body": "accepted",
+      "delay_ms": 0,
+      "idempotent": false
+    },
+    {
+      "method": "GET",
+      "path": "slow",
+      "body": "",
+      "status": 200,
+      "response_body": "slow",
+      "delay_ms": 30,
+      "idempotent": true
+    },
+    {
+      "method": "GET",
+      "path": "large",
+      "body": "",
+      "status": 200,
+      "response_body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "delay_ms": 0,
+      "idempotent": true
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "step_no": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "event_type": {
+      "enum": [
+        "run_created",
+        "lease_acquired",
+        "lease_renewed",
+        "lease_stolen",
+        "policy_decision",
+        "dispatch_intent",
+        "observation",
+        "cache_hit",
+        "cache_miss",
+        "memory_retrieved",
+        "cancel_requested",
+        "unknown_external_effect",
+        "resolution_recorded",
+        "run_terminal"
+      ]
+    },
+    "reason_code": {
+      "enum": [
+        "OK",
+        "INVALID_INPUT",
+        "UNKNOWN_VERSION",
+        "DUPLICATE_ID",
+        "NOT_ALLOWLISTED",
+        "INVALID_PATH",
+        "STEP_BUDGET_EXCEEDED",
+        "BYTE_BUDGET_EXCEEDED",
+        "TIME_BUDGET_EXCEEDED",
+        "TOOL_TIMEOUT",
+        "RESPONSE_TOO_LARGE",
+        "FIXTURE_NOT_FOUND",
+        "FTS_QUERY_INVALID",
+        "FTS_UNAVAILABLE",
+        "CACHE_CORRUPT",
+        "CACHE_VERSION_MISMATCH",
+        "RUN_LEASE_HELD",
+        "LEASE_EXPIRED",
+        "INVALID_STATE",
+        "UNKNOWN_EXTERNAL_EFFECT",
+        "DB_BUSY",
+        "CANCELLED",
+        "INTERNAL_ERROR",
+        null
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "case_id",
+    "session_id",
+    "seq",
+    "step_no",
+    "event_type",
+    "reason_code",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "run_created"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "lease_acquired"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "lease_renewed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "lease_stolen"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "cancel_requested"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "policy_decision"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "enum": [
+                  "ALLOW",
+                  "DENY",
+                  "record-observation",
+                  "abort"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "dispatch_intent"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "action_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "step_charge": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "byte_reservation": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "action_hash",
+              "step_charge",
+              "byte_reservation"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "observation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "observation_hash": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "step_charge": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "byte_charge": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "elapsed_charge_ms": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "observation_hash",
+              "step_charge",
+              "byte_charge",
+              "elapsed_charge_ms"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "cache_hit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "observation_hash": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "step_charge": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "byte_charge": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "elapsed_charge_ms": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "observation_hash",
+              "step_charge",
+              "byte_charge",
+              "elapsed_charge_ms"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "memory_retrieved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "observation_hash": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "step_charge": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "byte_charge": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "elapsed_charge_ms": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "observation_hash",
+              "step_charge",
+              "byte_charge",
+              "elapsed_charge_ms"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "cache_miss"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "cache_miss_reason": {
+                "enum": [
+                  null,
+                  "CACHE_CORRUPT",
+                  "CACHE_VERSION_MISMATCH"
+                ]
+              }
+            },
+            "required": [
+              "cache_miss_reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "unknown_external_effect"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "elapsed_charge_ms": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "elapsed_charge_ms"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "resolution_recorded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "enum": [
+                  "ALLOW",
+                  "DENY",
+                  "record-observation",
+                  "abort"
+                ]
+              },
+              "observation_hash": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "byte_charge": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "decision"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "run_terminal"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "failed",
+                  "cancelled"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

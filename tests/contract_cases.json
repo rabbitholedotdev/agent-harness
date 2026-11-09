@@ -1,0 +1,107 @@
+{
+  "canonical": [
+    {
+      "input": {
+        "z": 1,
+        "a": {
+          "y": 2,
+          "b": 3
+        }
+      },
+      "utf8": "{\"a\":{\"b\":3,\"y\":2},\"z\":1}",
+      "sha256": "10d6b907e50339871355376854e16e87112120f63b9ce9bca2913907cd2a124d"
+    },
+    {
+      "input": {
+        "unicode": "café 雪",
+        "array": [
+          3,
+          1,
+          2
+        ]
+      },
+      "utf8": "{\"array\":[3,1,2],\"unicode\":\"café 雪\"}",
+      "sha256": "aa56ca1bec958ec862d8fffa452e91d62e29ed56ddb0e70338ee9331dc6d7b7d"
+    },
+    {
+      "input": {
+        "n": -123,
+        "zero": 0
+      },
+      "utf8": "{\"n\":-123,\"zero\":0}",
+      "sha256": "c9e18e5857b34ac14f0c158ee1cd96dddf26811775723e3dff8ced07e65803b5"
+    }
+  ],
+  "cache_pairs": [
+    [
+      {
+        "a": "ab",
+        "b": "c"
+      },
+      {
+        "a": "a",
+        "b": "bc"
+      }
+    ]
+  ],
+  "paths": [
+    {
+      "path": "hello",
+      "reason": "OK"
+    },
+    {
+      "path": "../hello",
+      "reason": "INVALID_PATH"
+    },
+    {
+      "path": "https://invalid",
+      "reason": "INVALID_PATH"
+    },
+    {
+      "path": "a/./b",
+      "reason": "INVALID_PATH"
+    }
+  ],
+  "policy": [
+    {
+      "state": {
+        "path": "hello",
+        "allowlisted": true,
+        "steps_remaining": 1,
+        "bytes_remaining": 100,
+        "elapsed_remaining_ms": 50,
+        "reservation": 100,
+        "timeout_ms": 50
+      },
+      "decision": "ALLOW",
+      "reason": "OK"
+    },
+    {
+      "state": {
+        "path": "../hello",
+        "allowlisted": false,
+        "steps_remaining": 0,
+        "bytes_remaining": 0,
+        "elapsed_remaining_ms": 0,
+        "reservation": 100,
+        "timeout_ms": 50
+      },
+      "decision": "DENY",
+      "reason": "INVALID_PATH"
+    },
+    {
+      "state": {
+        "path": "hello",
+        "allowlisted": true,
+        "fixture_found": false,
+        "steps_remaining": 0,
+        "bytes_remaining": 0,
+        "reservation": 100,
+        "elapsed_remaining_ms": 0,
+        "timeout_ms": 50
+      },
+      "decision": "DENY",
+      "reason": "FIXTURE_NOT_FOUND"
+    }
+  ]
+}

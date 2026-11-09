@@ -1,0 +1,15 @@
+{"schema_version":1,"case_id":"success","expected_codes":["OK","OK","OK"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"cache","expected_codes":["OK","OK"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"not_allowlisted","expected_codes":["NOT_ALLOWLISTED"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"invalid_traversal","expected_codes":["INVALID_PATH"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"invalid_absolute","expected_codes":["INVALID_PATH"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"fixture_missing","expected_codes":["FIXTURE_NOT_FOUND"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"step_budget","expected_codes":["OK","STEP_BUDGET_EXCEEDED"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"byte_budget","expected_codes":["BYTE_BUDGET_EXCEEDED"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"time_budget","expected_codes":["TIME_BUDGET_EXCEEDED"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"timeout","expected_codes":["OK","TOOL_TIMEOUT"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"oversized","expected_codes":["OK","RESPONSE_TOO_LARGE"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"invalid_fts","expected_codes":["FTS_QUERY_INVALID"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"isolated","expected_codes":["OK"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"empty","expected_codes":["OK"],"expected_result":"pass"}
+{"schema_version":1,"case_id":"recovery_injection","expected_codes":["OK","OK"],"expected_result":"pass"}
