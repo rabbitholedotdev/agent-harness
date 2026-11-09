@@ -1,0 +1,14 @@
+*.db
+*.db-shm
+*.db-wal
+*.pyc
+.DS_Store
+.dev/
+.env
+.uv-cache/
+.venv/
+__pycache__/
+benchmark/out/
+logs/
+runs/
+target/
