@@ -1,0 +1,3 @@
+title = "agent-harness synthetic fixtures"
+[extend]
+useDefault = true

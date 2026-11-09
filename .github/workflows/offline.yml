@@ -1,0 +1,29 @@
+name: offline
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: '0.9.18'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff format --check .
+      - run: uv run --frozen ruff check .
+      - run: cargo fmt --check
+      - run: cargo build --release --locked
+      - run: uv run --frozen pytest -q
+      - run: cargo test --locked
+      - run: uv run --frozen python scripts/eval.py --cases fixtures/workloads.jsonl --fixtures fixtures/http.json --python-command 'env PYTHONPATH=python .venv/bin/python -m agent_harness.cli' --rust-command 'target/release/agent-harness'
+      - run: uv run --frozen python scripts/benchmark.py --trials 1 --out benchmark/out/ci
+      - run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks detect --source . --config .gitleaks.toml --no-git

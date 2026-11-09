@@ -1,0 +1,1 @@
+{"schema_version":1,"trials":5,"operations":null,"concurrency":1,"seed":20261109,"process_timeout_s":30,"injection_case":"recovery_injection","lease_ttl_ms":3000}
