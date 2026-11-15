@@ -12,3 +12,6 @@ benchmark/out/
 logs/
 runs/
 target/
+
+.hdev/state/
+.hdev/runs/

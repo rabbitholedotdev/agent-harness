@@ -1,0 +1,7 @@
+{
+  "version": "v0.3.3",
+  "commit": "7ee368a347f6395cdc0517df2e55c89864bba2e6",
+  "core": "/srv/ratoeira/areas/developer/harness-dev",
+  "channel": "latest",
+  "releases": "/opt/harness-dev/releases"
+}

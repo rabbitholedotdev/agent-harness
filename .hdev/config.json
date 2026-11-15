@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "profile": "harness-developer",
+  "tests": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-q"
+    ],
+    "timeout": 600,
+    "on_stop": false
+  },
+  "judge": {
+    "tests_command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-v"
+    ]
+  }
+}
