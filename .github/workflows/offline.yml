@@ -1,10 +1,18 @@
 name: offline
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -13,8 +21,16 @@ jobs:
         with:
           version: '0.9.18'
       - uses: dtolnay/rust-toolchain@stable
+        id: rust
         with:
           components: rustfmt
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-${{ runner.arch }}-cargo-${{ steps.rust.outputs.cachekey }}-${{ hashFiles('Cargo.lock') }}
       - run: uv sync --frozen
       - run: uv run --frozen ruff format --check .
       - run: uv run --frozen ruff check .
