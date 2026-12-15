@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "profile": "harness-developer",
+  "gates": {
+    "fast": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-q"
+    ],
+    "timeout": 600,
+    "on_stop": false,
+    "full": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-v"
+    ]
+  }
+}
