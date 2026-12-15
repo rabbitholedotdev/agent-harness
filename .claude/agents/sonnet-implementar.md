@@ -1,0 +1,1 @@
+../../.harnessdev/.claude/agents/sonnet-implementar.md

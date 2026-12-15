@@ -1,39 +1,56 @@
 {
   "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.harnessdev/harness/hooks/session.py\"",
+            "timeout": 30,
+            "type": "command"
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
-        "matcher": "Bash|Write|Edit|MultiEdit|Read",
         "hooks": [
           {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.harnessdev/hooks/secret_guard.py\"",
-            "timeout": 30
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.harnessdev/harness/hooks/pre_tool.py\"",
+            "timeout": 30,
+            "type": "command"
           }
-        ]
+        ],
+        "matcher": "Bash"
       },
       {
-        "matcher": "Bash",
         "hooks": [
           {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.harnessdev/hooks/destructive_guard.py\"",
-            "timeout": 30
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.harnessdev/harness/hooks/pre_tool.py\"",
+            "timeout": 30,
+            "type": "command"
           }
-        ]
+        ],
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Read|AskUserQuestion"
       }
     ],
     "Stop": [
       {
         "hooks": [
           {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.harnessdev/hooks/gate_tests.py\"",
-            "timeout": 900
-          },
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.harnessdev/harness/hooks/stop_gate.py\"",
+            "timeout": 900,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
           {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.harnessdev/hooks/progress_guard.py\"",
-            "timeout": 60
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.harnessdev/harness/hooks/session.py\"",
+            "timeout": 30,
+            "type": "command"
           }
         ]
       }

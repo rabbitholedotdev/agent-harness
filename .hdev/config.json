@@ -1,8 +1,8 @@
 {
   "version": 1,
   "profile": "harness-developer",
-  "tests": {
-    "command": [
+  "gates": {
+    "fast": [
       "python3",
       "-m",
       "unittest",
@@ -14,10 +14,8 @@
       "-q"
     ],
     "timeout": 600,
-    "on_stop": false
-  },
-  "judge": {
-    "tests_command": [
+    "on_stop": false,
+    "full": [
       "python3",
       "-m",
       "unittest",
